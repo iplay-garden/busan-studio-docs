@@ -161,7 +161,7 @@ lowres, bad anatomy, worst quality, low quality, blurry, text, watermark, signat
 
 1. Number of Images를 2로 바꾸고 Generate 버튼의 Anlas 표시를 봅니다. 0이 아닌 숫자로 바뀝니다.
 2. **누르지 말고** 1로 되돌립니다. 표시가 다시 0이 되는지 확인합니다.
-3. Steps를 29로 바꿔도 같은 일이 생깁니다. 확인한 뒤 25로 되돌립니다.
+3. Steps를 29로 바꿔도 같은 일이 생깁니다. 확인한 뒤 28로 되돌립니다.
 
 ### 1단계 통과 기준
 
@@ -190,7 +190,7 @@ Prompt Desk 작성 탭의 `★ 동탄set` 버튼을 누르면 Base에 들어오�
 | F | `artist:sho (sho lwlw)` |
 
 - 작가 태그는 `artist:` 뒤에 이름을 붙여 씁니다. 작가에 따라 `artist:`를 뗄 쪽이 더 잘 듣기도 합니다. 2-2에서 한 명이 유독 약하면 `artist:`를 떼고 한 장 더 뽑아 비교합니다.
-- NovelAI 프롬프트 칸에 작가 이름을 치면 자동완성 목록에 동그라미가 눹니다. 동그라미가 흐릴수록 모델이 그 작가를 잘 모릅니다. 후보를 넣을 때 동그라미도 함께 봅니다.
+- NovelAI 프롬프트 칸에 작가 이름을 치면 자동완성 목록에 동그라미가 뜹니다. 동그라미가 흐릴수록 모델이 그 작가를 잘 모릅니다. 후보를 넣을 때 동그라미도 함께 봅니다.
 
 ### 2-1 · 비교 기준 정하기
 
@@ -213,10 +213,10 @@ A부터 F까지 작가 자리만 바꿔 여섯 장을 뽑고, 작가 없는 기�
 
 ### 2-3 · 둘·셋 섞기 (4장)
 
-2-2에서 마음에 든 작가 세 명을 고릅니다. 여기서는 세 명을 ① ② ③으로 부릅니다. 작가가 둘 이상이면 품질 태그 뒤에 `-6::artist collaboration ::`을 반드시 함께 넣습니다. 빠지면 화면이 갈라지거나 여러 장이 붙은 시트처럼 나옵니다.
+2-2에서 마음에 든 작가 세 명을 고릅니다. 여기서는 세 명을 ① ② ③으로 부릅니다. 작가가 둘 이상이면 품질 태그 뒤에 `-3::artist collaboration ::`을 반드시 함께 넣습니다. 빠지면 화면이 갈라지거나 여러 장이 붙은 시트처럼 나옵니다.
 
 ```text
-1girl, solo, ①, ②, best quality, masterpiece, -6::artist collaboration ::, mature female, long hair, brown hair, swept bangs, brown eyes, white shirt, long sleeves, upper body, straight-on, smile, looking at viewer, simple background
+1girl, solo, ①, ②, best quality, masterpiece, -3::artist collaboration ::, mature female, long hair, brown hair, swept bangs, brown eyes, white shirt, long sleeves, upper body, straight-on, smile, looking at viewer, simple background
 ```
 
 ①+②, ①+③, ②+③, ①+②+③ 네 가지를 뽑습니다. 두 작가의 특징이 어떻게 섞이는지, 한쪽이 다른 쪽을 덮어 버리는지 봅니다.
@@ -226,7 +226,7 @@ A부터 F까지 작가 자리만 바꿔 여섯 장을 뽑고, 작가 없는 기�
 2-3에서 가장 나은 조합에 가중치를 줍니다. 주 작가 1.2\~1.5, 부 작가 0.6\~0.9, 양념 작가 0.3\~0.5에서 시작합니다. 예를 들어 얼굴·눈매는 ①, 채색은 ②가 마음에 들었다면 이렇게 씁니다.
 
 ```text
-1girl, solo, 1.3::① ::, 0.7::② ::, best quality, masterpiece, -6::artist collaboration ::, … (뒷부분은 같음)
+1girl, solo, 1.3::① ::, 0.7::② ::, best quality, masterpiece, -3::artist collaboration ::, … (뒷부분은 같음)
 ```
 
 - 한 번에 한 작가의 가중치만 0.1\~0.2씩 바꿔 세 장을 뽑습니다.
@@ -253,7 +253,7 @@ A부터 F까지 작가 자리만 바꿔 여섯 장을 뽑고, 작가 없는 기�
 채택한 조합을 메모장에 아래 형태로 적어 둡니다. 3단계부터는 이 줄을 글자 하나 바꾸지 않고 복사해서만 씁니다. 앞부분이 한 글자만 달라져도 같은 시드에서 다른 그림이 나옵니다.
 
 ```text
-내 작가 블록: 1.3::① ::, 0.7::② ::, best quality, masterpiece, -6::artist collaboration ::
+내 작가 블록: 1.3::① ::, 0.7::② ::, best quality, masterpiece, -3::artist collaboration ::
 ```
 
 ### 2단계 통과 기준
@@ -316,7 +316,7 @@ A부터 F까지 작가 자리만 바꿔 여섯 장을 뽑고, 작가 없는 기�
 
 - **구도가 안 바뀔 때** — 시드가 원래 구도를 붙잡고 있는 것입니다. 그 컷만 Seed를 비우고 4장을 뽑아, 기준 얼굴과 가장 닮은 한 장을 고릅니다. 그 시드를 ‘이 구도용 시드’로 기록해 두면 다음에 같은 구도를 뽑을 때 다시 씁니다.
 - **3-3h 뒷모습** — 눈 색 태그가 있으면 뒤돌아 보며 눈을 보여 주려 합니다. 이 컷에서만 고정 블록의 `brown eyes`를 `0.5::brown eyes ::`로 약하게 하고, 기록표에 ‘뒷모습 예외’라고 적습니다.
-- **3-3g 전신** — 얼굴이 작아져 눈이 무너지기 쉽습니다. 여러 장 뽑아 눈이 멀정한 것을 고릅니다.
+- **3-3g 전신** — 얼굴이 작아져 눈이 무너지기 쉽습니다. 여러 장 뽑아 눈이 멀쩡한 것을 고릅니다.
 
 ### 3-4 · 5초 대조
 
@@ -354,7 +354,7 @@ A부터 F까지 작가 자리만 바꿔 여섯 장을 뽑고, 작가 없는 기�
 | Character 2 UC | 상대(여성)의 특징 | — |
 | Undesired Content | 표준 UC 그대로 | — |
 
-두 번째 연습 캐릭터(남성)는 여성과 머리·옷 색이 겹치지 않게 정했습니다. 색이 겹치지 않아야 번짐이 생겼을 때 바로 눈에 뜩니다.
+두 번째 연습 캐릭터(남성)는 여성과 머리·옷 색이 겹치지 않게 정했습니다. 색이 겹치지 않아야 번짐이 생겼을 때 바로 눈에 띕니다.
 
 ### 4-1 · 칸 만들고 나란히 서기 (4장)
 
@@ -401,8 +401,8 @@ Character 2    boy, (외형 그대로), closed mouth, looking at another
 | 4-4a 남성이 여성의 어깨에 손 | `cowboy shot, straight-on, side-by-side` | `target#hand on another's shoulder, smile, looking at viewer` | `source#hand on another's shoulder, smile, looking at viewer` |
 | 4-4b 서로 손잡기 | `cowboy shot, straight-on, side-by-side` | `mutual#holding hands, light smile, looking at another` | `mutual#holding hands, light smile, looking at another` |
 
-- 각각 두 장씩 뽑습니다. 상호작용 태그는 늘 듣지는 않습니다. 역할이 뒤바뀜 때가 있고, 그때는 표정·시선처럼 역할을 뒷받침하는 태그를 더하거나 시드를 바꿉니다.
-- 한 사람에게 동작은 하나만 줍니다. 동작이 겹치면 팔다리가 엉힙니다.
+- 각각 두 장씩 뽑습니다. 상호작용 태그는 늘 듣지는 않습니다. 역할이 뒤바뀔 때가 있고, 그때는 표정·시선처럼 역할을 뒷받침하는 태그를 더하거나 시드를 바꿉니다.
+- 한 사람에게 동작은 하나만 줍니다. 동작이 겹치면 팔다리가 엉킵니다.
 
 ### 4-5 · 좌우 바꾸기 (2장)
 
@@ -484,7 +484,7 @@ Character 2    boy, (외형 그대로), light smile, sitting, looking at another
 | 크기 | 사람에 비해 테이블·의자가 너무 크거나 작다 | 다른 시드로 다시 뽑는다 |
 | 닿는 곳 | 의자에 앉았는데 몸이 떠 있거나, 컵이 손에서 떨어져 있다 | 다시 뽑는다. 두 번 이상 반복되면 포즈 태그를 하나로 줄인다 |
 | 빛 | 창은 왼쪽인데 얼굴의 밝은 쪽이 오른쪽이다 | 채택하지 않는다. 같은 씬의 다른 컷과 빛 방향을 맞춘다 |
-| 배경 번짐 | 배경의 색·물건이 옷이나 머리에 섭였다 | 2명 이상은 인물을 캐릭터 칸에, 배경은 Base에만 둔다 |
+| 배경 번짐 | 배경의 색·물건이 옷이나 머리에 섞였다 | 2명 이상은 인물을 캐릭터 칸에, 배경은 Base에만 둔다 |
 | 흰 여백 | 배경이 비고 하얗게 나온다 | `simple background`가 남았는지 본다. 그래도 비면 `-1::simple background ::`를 더한다 |
 | 위아래 여유 | 머리 끝·손이 위아래 가장자리에 붙었다 | 샷을 한 단계 넓힌다 |
 
@@ -527,7 +527,7 @@ Character 2    boy, (외형 그대로), light smile, sitting, looking at another
 | 표정이 안 바뀐다 | UC에 감정·표정 단어가 있는지 | UC에서 뺀다. 그래도 약하면 `1.2::표정 ::` | 1 |
 | 같은 시드인데 전혀 다른 그림이 나온다 | 프롬프트 앞부분이나 해상도가 바뀌었는지 | 고정 블록을 메모장에서 다시 붙인다 | 1·3 |
 | 눈·동공이 찌그러진다 | 같은 뜻 태그가 여러 개인지, 강조 문법을 섞었는지, 시선 태그가 둘 이상인지 | 하나만 남기고 숫자 문법만 쓴다. 계속 깨지면 작가 조합을 바꾼다 | 2·3 |
-| 화면이 갈라지거나 여러 장이 붙어 나온다 | 작가가 둘 이상인데 `-6::artist collaboration ::`이 빠졌는지 | 품질 태그 뒤에 넣는다 | 2 |
+| 화면이 갈라지거나 여러 장이 붙어 나온다 | 작가가 둘 이상인데 `-3::artist collaboration ::`이 빠졌는지 | 품질 태그 뒤에 넣는다 | 2 |
 | 그림체가 뽑을 때마다 다르다 | 작가 태그가 있는지, 고정 블록을 손대지 않았는지 | 내 작가 블록을 복사해 넣는다 | 2·3 |
 | 컷마다 다른 사람 같다 | 외형 빈칸 · 고정 블록 오타 | 3-1 표를 채우고 고정 블록을 원본과 대조한다 | 3 |
 | 샷·앵글을 바꿔도 구도가 안 바뀐다 | 시드가 원래 구도를 붙잡고 있다 | 시드를 비우고 4장 뽑아 가장 닮은 얼굴을 고른다 | 3 |
