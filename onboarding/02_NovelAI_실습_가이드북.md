@@ -1,6 +1,6 @@
 # NovelAI 키이미지 실습 가이드북 — 5단계로 직접 뽑아 보기
 
-2026. 11. 24 · 부산 스튜디오 박정원 · [작업자 시작하기](README.md)로 돌아가기
+2026. 11. 24 · 11. 28 개정(사내 이미지 생성 튜토리얼의 실습 설정값) · 부산 스튜디오 박정원 · [작업자 시작하기](README.md)로 돌아가기
 
 ## 이 가이드북 쓰는 법
 
@@ -64,10 +64,11 @@ NovelAI 화면은 영어입니다. 이번 실습에서 쓰는 것은 아래 표�
 | 항목 | 값 |
 | --- | --- |
 | 모델 | NAI Diffusion V4.5 Full (이름에 Curated가 붙은 모델이 아니다) |
-| 해상도 | 1024 × 704 |
-| Steps | 25 |
+| 해상도 | 1280 × 768 |
+| Steps | 28 |
 | Prompt Guidance | 5 |
-| Sampler | Euler Ancestral |
+| Prompt Guidance Rescale | 0.5 |
+| Sampler · Noise Schedule | Euler Ancestral · Karras |
 | Number of Images | 1 |
 | Add Quality Tags | 끔 |
 | UC Preset | None |
@@ -88,8 +89,8 @@ lowres, bad anatomy, worst quality, low quality, blurry, text, watermark, signat
 ### 0단계 설정 점검표
 
 - [ ] 모델이 V4.5 Full이다
-- [ ] 해상도가 1024 × 704다
-- [ ] Steps 25 · Guidance 5 · Euler Ancestral이다
+- [ ] 해상도가 1280 × 768이다
+- [ ] Steps 28 · Guidance 5 · Rescale 0.5 · Euler Ancestral · Karras다
 - [ ] Number of Images가 1이다
 - [ ] Add Quality Tags를 꺼두었다
 - [ ] UC Preset이 None이다
@@ -329,7 +330,7 @@ A부터 F까지 작가 자리만 바꿔 여섯 장을 뽑고, 작가 없는 기�
 
 ### 화면 가장자리 여유
 
-1024×704 그림은 영상(16:9)으로 만들 때 위아래가 합쳐 약 18% 잘립니다. 머리 끝이나 손이 위아래 가장자리에 붙은 컷은 채택하지 않습니다.
+1280×768 그림은 영상(16:9)으로 만들 때 위아래가 합쳐 약 6% 잘립니다. 머리 끝이나 손이 위아래 가장자리에 붙은 컷은 채택하지 않습니다.
 
 ### 3단계 통과 기준
 
